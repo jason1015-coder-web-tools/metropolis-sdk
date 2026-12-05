@@ -17,9 +17,9 @@ name: Survey city layout
 #   jobs:
 #     survey:
 #       uses: <sdk-owner>/metropolis-sdk/.github/workflows/city-layout.yml@<tag>
-#       permissions:
-#         contents: write
-#         actions: write
+#       permissions:      # top-level permissions in the CALLER workflow;
+#         contents: write # job-level permissions are not allowed on a
+#         actions: write  # reusable-workflow call
 
 on:
   workflow_call:

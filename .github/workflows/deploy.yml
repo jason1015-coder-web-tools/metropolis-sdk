@@ -7,9 +7,9 @@ name: Deploy to GitHub Pages
 #   jobs:
 #     deploy:
 #       uses: <sdk-owner>/metropolis-sdk/.github/workflows/deploy.yml@<tag>
-#       permissions:
-#         contents: read
-#         pages: write
+#       permissions:      # top-level permissions in the CALLER workflow;
+#         contents: read  # job-level permissions are not allowed on a
+#         pages: write    # reusable-workflow call
 #         id-token: write
 #
 # — and its own package.json, vite.config.ts and src/main.tsx (see templates/).
