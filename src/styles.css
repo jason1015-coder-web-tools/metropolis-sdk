@@ -2,6 +2,11 @@
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/bricolage-grotesque';
 
+/* Tailwind's automatic source detection skips node_modules, so a project that
+ * imports this stylesheet would otherwise get no utility classes. Scan the
+ * SDK's own sources explicitly. */
+@source "./";
+
 @theme {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-display: 'Bricolage Grotesque Variable', 'Inter Variable', ui-sans-serif, sans-serif;

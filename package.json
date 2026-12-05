@@ -1,6 +1,6 @@
 {
   "name": "metropolis-sdk",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Project Metropolis as a library: a 3D city built from a GitHub account's repositories (survey script, rendering, web app and CI workflows), importable into any project-metropolis repository.",
   "type": "module",
   "license": "MIT",
