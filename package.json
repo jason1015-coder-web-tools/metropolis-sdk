@@ -1,0 +1,72 @@
+{
+  "name": "metropolis-sdk",
+  "version": "1.0.0",
+  "description": "Project Metropolis as a library: a 3D city built from a GitHub account's repositories (survey script, rendering, web app and CI workflows), importable into any project-metropolis repository.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://github.com/jason1015-coder-web-tools/metropolis-sdk#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jason1015-coder-web-tools/metropolis-sdk.git"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.tsx",
+      "default": "./src/index.tsx"
+    },
+    "./vite-config": {
+      "types": "./src/vite-config.d.ts",
+      "default": "./vite-config.mjs"
+    },
+    "./config": {
+      "types": "./src/config.ts",
+      "default": "./src/config.ts"
+    },
+    "./styles.css": "./src/styles.css",
+    "./survey-city": "./scripts/survey-city.mjs"
+  },
+  "bin": {
+    "survey-city": "./scripts/survey-city.mjs"
+  },
+  "files": [
+    "src",
+    "scripts",
+    "templates",
+    ".github/workflows",
+    "vite-config.mjs"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "scaffold": "node tools/scaffold.mjs",
+    "survey": "node scripts/survey-city.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
+    "@fontsource-variable/inter": "^5.3.0",
+    "lucide-react": "^1.60.0",
+    "motion": "^14.4.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-router": "^8.5.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.1.0",
+    "tailwindcss": "^4.3.0",
+    "typescript": "^5.9.0",
+    "vite": "^8.3.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "github",
+    "threejs",
+    "visualization",
+    "project-metropolis"
+  ]
+}

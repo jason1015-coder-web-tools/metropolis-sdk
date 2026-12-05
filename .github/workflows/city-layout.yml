@@ -1,0 +1,87 @@
+name: Survey city layout
+
+# Reusable workflow: surveys every public repository under the calling
+# repository's owner and commits the generated layout, so the site only ever
+# reads a file and visitors never wait on a live survey. The survey script
+# ships inside metropolis-sdk and is run from node_modules — the caller needs
+# no scripts of its own. Schedules cannot live in a called workflow, so the
+# caller owns the triggers:
+#
+#   on:
+#     push:
+#       branches: [main]
+#       paths: ['.github/workflows/city-layout.yml']
+#     workflow_dispatch:
+#     schedule:
+#       - cron: '23 */6 * * *'
+#   jobs:
+#     survey:
+#       uses: <sdk-owner>/metropolis-sdk/.github/workflows/city-layout.yml@<tag>
+#       permissions:
+#         contents: write
+#         actions: write
+
+on:
+  workflow_call:
+    inputs:
+      layout_path:
+        description: Where the survey writes the layout, relative to the repository root.
+        required: false
+        type: string
+        default: public/city-layout.txt
+      deploy_workflow:
+        description: Caller workflow to run after a fresh layout is committed.
+        required: false
+        type: string
+        default: deploy.yml
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: city-layout
+  cancel-in-progress: true
+
+jobs:
+  survey:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Survey every repository
+        env:
+          # A token, so the survey is not limited to 60 anonymous API calls.
+          # No account is configured anywhere: the survey derives it from the
+          # repository owner (github.repository_owner), so a fork just works.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CITY_OWNER: ${{ github.repository_owner }}
+        run: node node_modules/metropolis-sdk/scripts/survey-city.mjs --output ${{ inputs.layout_path }}
+
+      - name: Commit the layout
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add ${{ inputs.layout_path }}
+          if git diff --staged --quiet; then
+            echo 'City layout is unchanged.'
+            exit 0
+          fi
+          git commit -m 'chore: refresh the generated city layout'
+          git pull --rebase --autostash
+          git push
+          # Pushes made with GITHUB_TOKEN do not trigger other workflows, so ask
+          # the Pages deploy to run on the commit we just published.
+          gh workflow run ${{ inputs.deploy_workflow }} --ref main

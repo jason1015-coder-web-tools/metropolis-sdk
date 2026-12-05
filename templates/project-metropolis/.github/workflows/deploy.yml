@@ -1,0 +1,29 @@
+name: Deploy to GitHub Pages
+
+# Thin caller: the build and deploy logic lives in metropolis-sdk as a
+# reusable workflow. Pin the SDK tag you depend on (see package.json).
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    # Check for repo updates every hour
+    - cron: '0 * * * *'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    uses: jason1015-coder-web-tools/metropolis-sdk/.github/workflows/deploy.yml@v1.0.0
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

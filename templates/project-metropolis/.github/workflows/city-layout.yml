@@ -1,0 +1,31 @@
+name: Survey city layout
+
+# Thin caller: the survey logic lives in metropolis-sdk as a reusable
+# workflow. The schedule must live here — called workflows cannot be
+# scheduled. The account is derived from this repository's owner, so a fork
+# of this project needs no configuration changes at all.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/city-layout.yml'
+  workflow_dispatch:
+  schedule:
+    # Survey every six hours, so new repositories show up on their own.
+    - cron: '23 */6 * * *'
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: city-layout
+  cancel-in-progress: true
+
+jobs:
+  survey:
+    uses: jason1015-coder-web-tools/metropolis-sdk/.github/workflows/city-layout.yml@v1.0.0
+    permissions:
+      contents: write
+      actions: write
