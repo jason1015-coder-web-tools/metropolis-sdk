@@ -46,8 +46,9 @@ GitHub Pages ◀──(reusable deploy workflow)── vite build ◀── src/
 ```
 
 - **Survey** (`scripts/survey-city.mjs`, also the `survey-city` bin) walks
-  every public repository under the account — owned, organisational,
-  collaborated and contributed-via-merged-PR repos — records each text file
+  the account's own public repositories and every public repository of the
+  organisations it belongs to — a project it only contributed a pull request to
+  belongs to somebody else and stays out — records each text file
   (lines, bytes) and its in-repo imports, and writes the layout. The account
   resolves from `CITY_OWNER`, `GITHUB_REPOSITORY_OWNER`, `metropolis.config.json`
   or the git remote, in that order. Organisations are discovered from the
