@@ -50,7 +50,11 @@ GitHub Pages ◀──(reusable deploy workflow)── vite build ◀── src/
   collaborated and contributed-via-merged-PR repos — records each text file
   (lines, bytes) and its in-repo imports, and writes the layout. The account
   resolves from `CITY_OWNER`, `GITHUB_REPOSITORY_OWNER`, `metropolis.config.json`
-  or the git remote, in that order.
+  or the git remote, in that order. Organisations are discovered from the
+  account's public memberships (and from `/user/orgs` when the token may read
+  them); memberships GitHub keeps private, including every membership seen from
+  a CI run, are named in `CITY_ORGANISATIONS` — the survey then adds every
+  public repository of each one as its own districts.
 - **Web app** (`src/`) is the full React + Three.js city: one instanced mesh,
   glowing district boundaries, the hover line map, first-person travel. It
   only reads `city-layout.txt`; visitors never trigger a survey or hit the
@@ -71,6 +75,7 @@ Set in the consumer's `.env`, CI environment, or `metropolis.config.json`
 | `VITE_CITY_DESCRIPTION` | (from `index.html`) |
 | `VITE_CITY_LAYOUT_FILE` | `city-layout.txt` |
 | `CITY_OWNER` / `metropolis.config.json` | `GITHUB_REPOSITORY_OWNER`, then git remote |
+| `CITY_ORGANISATIONS` / `metropolis.config.json` `organisations` | organisations GitHub reports for the account |
 
 ## First consumer
 
